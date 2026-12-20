@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========================================
     // Play/Pause Toggle
     // ========================================
-    playPauseBtn.addEventListener('click', () => {
+    if (playPauseBtn) playPauseBtn.addEventListener('click', () => {
         if (video.paused) {
             video.play();
             playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========================================
     // Stop Button
     // ========================================
-    stopBtn.addEventListener('click', () => {
+    if (stopBtn) stopBtn.addEventListener('click', () => {
         video.pause();
         video.currentTime = 0;
         currentSceneIndex = 0;
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========================================
     // Volume Control
     // ========================================
-    volumeSlider.addEventListener('input', (e) => {
+    if (volumeSlider) volumeSlider.addEventListener('input', (e) => {
         video.volume = e.target.value / 100;
     });
 

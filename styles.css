@@ -2142,3 +2142,66 @@ body {
         opacity: 0.9;
     }
 }
+
+/* ========================================
+   9.5/10 Executive Design Polish Layer
+   ======================================== */
+body, button, input, textarea {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+h1, h2, h3, h4, .logo, .stat-number {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    letter-spacing: -0.025em;
+}
+
+/* Crop hero circle cleanly on Sohaib's golden-hour portrait */
+.profile-img {
+    object-fit: cover !important;
+    object-position: center 14% !important;
+}
+
+/* Modern Skill Pill Chips (replaces arbitrary percentage bars) */
+.skill-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--heading-color);
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.24);
+    transition: var(--transition);
+}
+.skill-chip:hover {
+    background: rgba(6, 182, 212, 0.2);
+    border-color: rgba(34, 211, 238, 0.55);
+    transform: translateY(-2px);
+}
+[data-theme="light"] .skill-chip {
+    background: rgba(6, 182, 212, 0.08);
+    border-color: rgba(8, 145, 178, 0.25);
+    color: #0F172A;
+}
+
+/* Seamless full-bleed Showreel frame */
+.video-player-wrapper {
+    background: #0B1220 !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-xl) !important;
+}
+.video-player-wrapper video {
+    display: block !important;
+    width: 100% !important;
+    aspect-ratio: 2 / 1;
+    object-fit: cover !important;
+    background: #0B1220 !important;
+}
