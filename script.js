@@ -477,3 +477,120 @@ document.addEventListener('DOMContentLoaded', () => {
     setupFilterGroup('#projectFilters .filter-btn', '#projectsGrid .project-card');
     setupFilterGroup('#certFilters .filter-btn', '#certificatesGrid .certificate-card');
 });
+
+// ========================================
+// Working Contact Form (mailto composer) + Copy Email + Deep-Dive Modal
+// ========================================
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Copy email button
+    const copyBtn = document.getElementById('copyEmailBtn');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard?.writeText('sohaibktk.9058@gmail.com');
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+            setTimeout(() => {
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+            }, 2000);
+        });
+    }
+
+    // 2. Override broken EmailJS submit with instant prefilled email draft
+    const cForm = document.getElementById('contactForm');
+    if (cForm) {
+        const cloned = cForm.cloneNode(true);
+        cForm.parentNode.replaceChild(cloned, cForm);
+        cloned.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(cloned);
+            const name = (fd.get('from_name') || '').toString().trim();
+            const email = (fd.get('from_email') || '').toString().trim();
+            const subj = (fd.get('subject') || 'Portfolio Inquiry').toString().trim();
+            const msg = (fd.get('message') || '').toString().trim();
+            const body = `Hi Sohaib,\n\n${msg}\n\n— ${name}\nReply to: ${email}`;
+            const mailtoUrl = `mailto:sohaibktk.9058@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+            const msgBox = cloned.querySelector('#formMessage');
+            if (msgBox) {
+                msgBox.style.color = '#22D3EE';
+                msgBox.style.display = 'block';
+                msgBox.innerHTML = `✓ Opening your email client with your message prefilled — or <a href="https://wa.me/923259086590" target="_blank" rel="noopener" style="color:#34D399;text-decoration:underline;">chat on WhatsApp</a>.`;
+            }
+            window.location.href = mailtoUrl;
+        });
+    }
+
+    // 3. Technical Deep-Dive Notes Modal
+    const NOTES = {
+        skills: {
+            tag: 'AGENT ARCHITECTURE · 40 SKILLS',
+            title: 'Why I Built 40 Zero-Friction Agent Skills Across 4 Separate MIT Repos',
+            link: 'https://github.com/Sohaib-Khattak/youtube-automation-skills',
+            body: `
+                <p>Instead of dumping 40 prompts into a monolithic folder, each platform lives in its own focused MIT-licensed repository: <strong>YouTube (11 skills)</strong>, <strong>Instagram (13 skills)</strong>, <strong>TikTok (8 skills)</strong>, and <strong>Facebook Pages (8 skills)</strong>.</p>
+                <ul>
+                    <li><strong>Deterministic tools + LLM judgment:</strong> Pure Python 3 stdlib scripts handle hook scoring, caption truncation linting, dead-air edit decision lists, chapter validation, and retention curves before the LLM drafts copy.</li>
+                    <li><strong>Draft-first safety:</strong> Every skill works in draft-only mode with zero API keys required. Publishing and external reads remain strictly opt-in behind human approval.</li>
+                    <li><strong>Cross-agent compatibility:</strong> Packaged with both Claude Code and Codex manifests, versioned GitHub Releases, and full upstream MIT attribution.</li>
+                </ul>
+            `
+        },
+        'n8n-mcp': {
+            tag: 'AUTOMATION & PROTOCOLS',
+            title: 'Combining n8n Workflows with MCP Server Toolkits',
+            link: 'https://github.com/Sohaib-Khattak/khattak-automation-hub',
+            body: `
+                <p>Modern automation gets dramatically stronger when deterministic workflow graphs (<strong>n8n</strong>) pair with standardized agent tool access (<strong>Model Context Protocol / MCP</strong>).</p>
+                <ul>
+                    <li><strong>n8n handles schedules, retries, webhooks &amp; routing:</strong> Reliable state transitions between APIs, messaging bots, and storage.</li>
+                    <li><strong>MCP handles structured tool calls:</strong> My <code>mcp-server-toolkit</code> curates safe configurations for filesystem, web search, fetch, memory, time, and sequential thinking across Claude Code, Desktop, and Cursor.</li>
+                    <li><strong>Human-in-the-loop by default:</strong> Read actions stay frictionless while external writes wait for explicit review.</li>
+                </ul>
+            `
+        },
+        unishield: {
+            tag: 'FINAL YEAR RESEARCH · UNISHIELD',
+            title: 'Benchmarking Multi-Modal Forgery Detection Without Random-Split Leakage',
+            link: 'https://github.com/Sohaib-Khattak/UniShield-MultiAgent-Forgery-Detection-FYP',
+            body: `
+                <p>Most forgery-detection demos look artificially strong because random 80/20 splits leak identical video identities or generator artifacts across train and test sets.</p>
+                <ul>
+                    <li><strong>Identity-isolated validation:</strong> On DF40 (452,718 frames across 40,101 video IDs), we enforced <code>StratifiedGroupKFold</code> — reaching <strong>99.19% ± 1.75%</strong> ACC and <strong>99.98%</strong> Macro AUC at <strong>8.4ms / image</strong> on a T4 GPU.</li>
+                    <li><strong>Four-track protocol audit:</strong> Audited our CASIA 2.0, DocTamper (18k pages, <strong>98.68%</strong> ACC), and AIGCD setups directly against the CVPR Findings 2026 supplementary material — openly documenting domain shift on zero-shot CASIA 1.0+ (33.22% ACC) and queued FS→FR / RTM / unseen-generator re-runs.</li>
+                    <li><strong>Honesty beats inflated numbers:</strong> Full 10-fold notebooks, PDF audit reports, and base paper comparisons are published transparently in the repository.</li>
+                </ul>
+            `
+        }
+    };
+
+    const modal = document.getElementById('noteModal');
+    const closeBtn = document.getElementById('noteModalClose');
+    const backdrop = document.getElementById('noteModalBackdrop');
+    const mTag = document.getElementById('noteModalTag');
+    const mTitle = document.getElementById('noteModalTitle');
+    const mBody = document.getElementById('noteModalBody');
+    const mLink = document.getElementById('noteModalLink');
+
+    function closeModal() {
+        if (!modal) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.note-open-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const data = NOTES[btn.getAttribute('data-note')];
+            if (!data || !modal) return;
+            mTag.textContent = data.tag;
+            mTitle.textContent = data.title;
+            mBody.innerHTML = data.body;
+            mLink.href = data.link;
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+});

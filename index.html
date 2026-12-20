@@ -68,13 +68,6 @@
     }
     </script>
 
-    <!-- EmailJS SDK (replace YOUR_PUBLIC_KEY to activate form sending) -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function(){
-            emailjs.init("YOUR_PUBLIC_KEY");
-        })();
-    </script>
 </head>
 <body>
     <!-- Preloader -->
@@ -91,11 +84,11 @@
             <a href="#" class="logo">SK</a>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
+                <li><a href="#flagship">Case Studies</a></li>
+                <li><a href="#skills">Stack</a></li>
                 <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Repos</a></li>
                 <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
@@ -122,7 +115,7 @@
                 <h3 class="fade-in delay-2">PIAIC Certified Agentic &amp; Robotics Engineering | Claude Skills | MCP | n8n | Python</h3>
                 <p class="fade-in delay-3">Shipping autonomous AI agents, 40+ social media automation skills, MCP toolkits, and full-stack AI applications</p>
                 <div class="hero-buttons fade-in delay-4">
-                    <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i> Explore Projects</a>
+                    <a href="#flagship" class="btn btn-primary"><i class="fas fa-layer-group"></i> View Case Studies</a>
                     <a href="Sohaib-Khattak-CV.pdf" download="Sohaib-Khattak-CV.pdf" class="btn btn-secondary"><i class="fas fa-download"></i> Download CV</a>
                 </div>
                 <div class="social-links fade-in delay-5">
@@ -219,13 +212,187 @@
                     <div class="stat-icon">
                         <i class="fas fa-laptop-code"></i>
                     </div>
-                    <h3 class="stat-number" data-target="3">0</h3>
-                    <p>Years Building</p>
+                    <h3 class="stat-number" data-target="93">0</h3>
+                    <p>Automated AI App Tests</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Flagship Case Studies Section (Real Metrics & Architecture) -->
+    <section id="flagship" class="flagship">
+        <div class="container">
+            <h2 class="section-title">Flagship Case Studies</h2>
+            <p class="section-subtitle">Deep engineering breakdowns with verified metrics, system architecture, and honest protocol audits</p>
+
+            <!-- Case Study 1: UniShield FYP -->
+            <article class="case-study-card">
+                <div class="case-study-header">
+                    <div>
+                        <span class="case-eyebrow">FINAL YEAR RESEARCH PROJECT · COMPUTER VISION</span>
+                        <h3>UniShield — Multi-Modal Image &amp; Video Forgery Detection</h3>
+                    </div>
+                    <div class="case-kpi-strip">
+                        <div class="case-kpi"><strong>8.4ms</strong><span>T4 GPU Latency</span></div>
+                        <div class="case-kpi"><strong>10-Fold</strong><span>CV Benchmark</span></div>
+                        <div class="case-kpi"><strong>4</strong><span>Forensic Tracks</span></div>
+                    </div>
+                </div>
+
+                <p class="case-summary">
+                    Unified benchmark comparing multi-scale neural forensics against the CVPR Findings 2026 UniShield multi-agent framework across <strong>IMDL</strong> (image manipulation), <strong>DFD</strong> (deepfake detection), <strong>DMDL</strong> (document tampering), and <strong>AIGCD</strong> (AI-generated detection).
+                </p>
+
+                <!-- Clean Inline Architecture Flow Diagram -->
+                <div class="arch-diagram" aria-label="UniShield Architecture Diagram">
+                    <div class="arch-node"><span class="arch-step">01</span><strong>Input Media</strong><small>Image / Video Frame</small></div>
+                    <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="arch-node accent"><span class="arch-step">02</span><strong>Forensic Router</strong><small>Multi-Scale Feature Extraction</small></div>
+                    <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="arch-node"><span class="arch-step">03</span><strong>4 Specialist Tracks</strong><small>IMDL · DFD · DMDL · AIGCD</small></div>
+                    <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="arch-node success"><span class="arch-step">04</span><strong>Verdict + Mask</strong><small>8.4ms / image (T4 GPU)</small></div>
+                </div>
+
+                <!-- Real 10-Fold Benchmark Table -->
+                <div class="metrics-table-wrap">
+                    <table class="metrics-table">
+                        <thead>
+                            <tr>
+                                <th>Track</th>
+                                <th>Dataset / Split</th>
+                                <th>Accuracy</th>
+                                <th>AUC</th>
+                                <th>Notes / Audit Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>IMDL</strong></td>
+                                <td>CASIA 2.0 (26,828 imgs · 10-Fold)</td>
+                                <td class="metric-hi">92.99% ± 0.77%</td>
+                                <td>98.72%</td>
+                                <td>IoU 35.32% · Pix-F1 42.02% · Zero-shot IMD2020 beats baseline</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DFD</strong></td>
+                                <td>DF40 (452,718 frames · GroupKFold)</td>
+                                <td class="metric-hi">99.19% ± 1.75%</td>
+                                <td>99.98%</td>
+                                <td>Identity-isolated (range 93.95%–99.90%); FS→FR split queued</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DMDL</strong></td>
+                                <td>DocTamper (18,000 pages · 10-Fold)</td>
+                                <td class="metric-hi">98.68% ± 0.17%</td>
+                                <td>—</td>
+                                <td>Precision 92.74% · IoU 0.1985 · RTM dataset alignment next</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AIGCD</strong></td>
+                                <td>85,490 imgs (16-model container)</td>
+                                <td class="metric-hi">99.75% ± 0.08%</td>
+                                <td>99.99%</td>
+                                <td>Pending unseen-generator re-run after H5 tag audit</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="case-footer">
+                    <p class="audit-note"><i class="fas fa-microscope"></i> <strong>Protocol transparency:</strong> Repo openly documents zero-shot domain shift on CASIA 1.0+ (33.22% ACC) and dataset-split audits alongside the CVPR Findings 2026 supplementary material.</p>
+                    <a href="https://github.com/Sohaib-Khattak/UniShield-MultiAgent-Forgery-Detection-FYP" target="_blank" rel="noopener" class="btn btn-primary case-btn"><i class="fab fa-github"></i> Inspect Notebooks &amp; Reports</a>
+                </div>
+            </article>
+
+            <!-- Case Study 2: Internee.pk 4-App GenAI Suite -->
+            <article class="case-study-card">
+                <div class="case-study-header">
+                    <div>
+                        <span class="case-eyebrow">GENERATIVE AI INTERNSHIP · FULL-STACK SUITE</span>
+                        <h3>Internee.pk — 4-App Generative AI Engineering Suite</h3>
+                    </div>
+                    <div class="case-kpi-strip">
+                        <div class="case-kpi"><strong>4</strong><span>Shipped AI Apps</span></div>
+                        <div class="case-kpi"><strong>93+</strong><span>Automated Tests</span></div>
+                        <div class="case-kpi"><strong>RAG + SSE</strong><span>Streaming Chat</span></div>
+                    </div>
+                </div>
+
+                <p class="case-summary">
+                    Spec-driven collection of four production-structured GenAI applications built with Next.js 14, Flask, LangChain, Firebase, SQLite, DeepSeek v4, and Google Gemini — each governed by a <code>CLAUDE.md</code> specification and clean module layout.
+                </p>
+
+                <div class="subapp-grid">
+                    <div class="subapp-card">
+                        <span class="subapp-num">Task 1</span>
+                        <h4>AI Personalized Learning Assistant</h4>
+                        <p>Adaptive learning platform with personalized study flows and cloud persistence.</p>
+                        <small>Next.js 14 · TypeScript · Firebase · DeepSeek v4</small>
+                    </div>
+                    <div class="subapp-card">
+                        <span class="subapp-num">Task 2 · 40+ Tests</span>
+                        <h4>AI Resume Evaluator</h4>
+                        <p>Spec-driven resume scoring and structured feedback pipeline with Render deployment config.</p>
+                        <small>Python · Flask · LangChain · DeepSeek v4</small>
+                    </div>
+                    <div class="subapp-card">
+                        <span class="subapp-num">Task 3 · RAG + Bots</span>
+                        <h4>Intern Query Chatbot</h4>
+                        <p>REST/SSE streaming FAQ assistant with RAG engine, session cache, Telegram &amp; WhatsApp adapters.</p>
+                        <small>Flask · Google Gemini · SQLite · SSE</small>
+                    </div>
+                    <div class="subapp-card">
+                        <span class="subapp-num">Task 4 · 53 Tests</span>
+                        <h4>AI Career Path Recommender</h4>
+                        <p>Profile-matching recommender with deterministic scoring + LLM explanations and full test suite.</p>
+                        <small>Flask · Google Gemini · NumPy · Web UI</small>
+                    </div>
+                </div>
+
+                <div class="case-footer">
+                    <p class="audit-note"><i class="fas fa-check-double"></i> <strong>Engineering discipline:</strong> Spec-first docs, <code>.env.example</code> safety, <code>Procfile</code>/<code>render.yaml</code> configs, and 93+ automated tests across Python modules.</p>
+                    <a href="https://github.com/Sohaib-Khattak/Internee-GenerativeAI-Chatbot-Internship" target="_blank" rel="noopener" class="btn btn-primary case-btn"><i class="fab fa-github"></i> Explore All 4 Apps</a>
+                </div>
+            </article>
+
+            <!-- Case Study 3: 40-Skill Automation Ecosystem -->
+            <article class="case-study-card">
+                <div class="case-study-header">
+                    <div>
+                        <span class="case-eyebrow">OPEN-SOURCE ECOSYSTEM · CLAUDE CODE &amp; CODEX</span>
+                        <h3>40-Skill Social Media Automation Suite (4 MIT Repos)</h3>
+                    </div>
+                    <div class="case-kpi-strip">
+                        <div class="case-kpi"><strong>40</strong><span>Agent Skills</span></div>
+                        <div class="case-kpi"><strong>4</strong><span>MIT Releases</span></div>
+                        <div class="case-kpi"><strong>0</strong><span>Required API Keys</span></div>
+                    </div>
+                </div>
+
+                <p class="case-summary">
+                    Modular, draft-first agent skill packs turning Claude Code and Codex into platform-native content engineering teams — combining structured <code>SKILL.md</code> workflows with pure Python 3 stdlib scoring, linting, and retention tools.
+                </p>
+
+                <div class="arch-diagram" aria-label="Automation Skills Architecture">
+                    <div class="arch-node"><span class="arch-step">01</span><strong>Topic / Transcript</strong><small>Raw Idea or SRT/CSV</small></div>
+                    <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="arch-node accent"><span class="arch-step">02</span><strong>Python Tools</strong><small>Hook Scorer · Linter · EDL</small></div>
+                    <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="arch-node"><span class="arch-step">03</span><strong>Humanizer Audit</strong><small>Strip AI Tells + Rules</small></div>
+                    <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="arch-node success"><span class="arch-step">04</span><strong>Approve &amp; Ship</strong><small>Human-in-the-Loop Gate</small></div>
+                </div>
+
+                <div class="suite-link-row">
+                    <a href="https://github.com/Sohaib-Khattak/youtube-automation-skills" target="_blank" rel="noopener" class="suite-pill"><strong>YouTube</strong> <span>11 skills · v1.0.0</span></a>
+                    <a href="https://github.com/Sohaib-Khattak/instagram-automation-skills" target="_blank" rel="noopener" class="suite-pill"><strong>Instagram</strong> <span>13 skills · v1.0.0</span></a>
+                    <a href="https://github.com/Sohaib-Khattak/tiktok-automation-skills" target="_blank" rel="noopener" class="suite-pill"><strong>TikTok</strong> <span>8 skills · v1.0.37</span></a>
+                    <a href="https://github.com/Sohaib-Khattak/facebook-automation-skills" target="_blank" rel="noopener" class="suite-pill"><strong>Facebook</strong> <span>8 skills · v1.0.35</span></a>
+                </div>
+            </article>
+        </div>
+    </section>
     <!-- Skills Section -->
     <section id="skills" class="skills">
         <div class="container">
@@ -507,7 +674,7 @@
                 </div>
 
                 <div class="project-card" data-category="ml">
-                    <span class="project-badge">Live Demo</span>
+                    <span class="project-badge">4 Apps · 93+ Tests</span>
                     <div class="project-image">
                         <img   FIXED SVG #1 (src): contains escaped ampersand now src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230B1220'/%3E%3Cstop offset='100%25' stop-color='%23132033'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='85%25' cy='15%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%2334D399' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%2334D399' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='grid' width='24' height='24' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 24 0 L 0 0 0 24' fill='none' stroke='%2394A3B8' stroke-opacity='0.07' stroke-width='0.8'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='400' height='220' fill='url(%23bg)'/%3E%3Crect width='400' height='220' fill='url(%23grid)'/%3E%3Crect width='400' height='220' fill='url(%23glow)'/%3E%3Cline x1='24' y1='182' x2='96' y2='182' stroke='%2334D399' stroke-width='2' stroke-opacity='0.7'/%3E%3Crect x='24' y='32' width='6' height='6' rx='1.5' fill='%2334D399'/%3E%3Ctext x='38' y='39' font-family='Inter,Arial,sans-serif' font-size='10' font-weight='600' letter-spacing='1.4' fill='%2334D399'%3EGENAI%20INTERNSHIP%3C/text%3E%3Ctext x='24' y='118' font-family='Plus Jakarta Sans,Inter,Arial,sans-serif' font-size='21' font-weight='700' fill='%23F8FAFC'%3EInternee.pk%20Suite%3C/text%3E%3Ctext x='24' y='146' font-family='Inter,Arial,sans-serif' font-size='12' fill='%2394A3B8'%3EAI%20Tutor%20%26amp%3B%20Resume%20Evaluator%3C/text%3E%3C/svg%3E" alt="Internee.pk GenAI Projects" loading="lazy">
                     </div>
@@ -515,7 +682,7 @@
                         <i class="fas fa-graduation-cap"></i>
                     </div>
                     <h3>Internee.pk GenAI Projects</h3>
-                    <p>Generative AI internship suite featuring an adaptive AI Personalized Learning Assistant (Next.js + Firebase + DeepSeek) and a Flask AI Resume Evaluator with 40+ automated tests.</p>
+                    <p>Four complete GenAI apps: Next.js/Firebase Learning Assistant, Flask Resume Evaluator (40+ tests), RAG Intern Chatbot (SSE + Telegram/WhatsApp), and Career Path Recommender (53 tests).</p>
                     <div class="project-tags">
                         <span>Next.js</span>
                         <span>Flask</span>
@@ -524,12 +691,11 @@
                     </div>
                     <div class="project-links">
                         <a href="https://github.com/Sohaib-Khattak/Internee-GenerativeAI-Chatbot-Internship" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code <i class="fas fa-arrow-right"></i></a>
-                        <a href="https://ai-personalized-learning-assistant-flax.vercel.app" target="_blank" rel="noopener" class="project-link live-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                     </div>
                 </div>
 
                 <div class="project-card" data-category="agents">
-                    <span class="project-badge">Live Demo</span>
+                    <span class="project-badge">4 Apps · 93+ Tests</span>
                     <div class="project-image">
                         <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230B1220'/%3E%3Cstop offset='100%25' stop-color='%23132033'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='85%25' cy='15%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%2338BDF8' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%2338BDF8' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='grid' width='24' height='24' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 24 0 L 0 0 0 24' fill='none' stroke='%2394A3B8' stroke-opacity='0.07' stroke-width='0.8'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='400' height='220' fill='url(%23bg)'/%3E%3Crect width='400' height='220' fill='url(%23grid)'/%3E%3Crect width='400' height='220' fill='url(%23glow)'/%3E%3Cline x1='24' y1='182' x2='96' y2='182' stroke='%2338BDF8' stroke-width='2' stroke-opacity='0.7'/%3E%3Crect x='24' y='32' width='6' height='6' rx='1.5' fill='%2338BDF8'/%3E%3Ctext x='38' y='39' font-family='Inter,Arial,sans-serif' font-size='10' font-weight='600' letter-spacing='1.4' fill='%2338BDF8'%3EAUTONOMOUS%20AGENT%3C/text%3E%3Ctext x='24' y='118' font-family='Plus Jakarta Sans,Inter,Arial,sans-serif' font-size='21' font-weight='700' fill='%23F8FAFC'%3EScholarship%20Bot%3C/text%3E%3Ctext x='24' y='146' font-family='Inter,Arial,sans-serif' font-size='12' fill='%2394A3B8'%3EWhatsApp%20%26amp%3B%20Telegram%20Delivery%3C/text%3E%3C/svg%3E" alt="Scholarship AI Agent" loading="lazy">
                     </div>
@@ -546,7 +712,6 @@
                     </div>
                     <div class="project-links">
                         <a href="https://github.com/Sohaib-Khattak/scholarship-ai-agent" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code <i class="fas fa-arrow-right"></i></a>
-                        <a href="https://scholarship-ai-agent.vercel.app" target="_blank" rel="noopener" class="project-link live-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                     </div>
                 </div>
 
@@ -1154,7 +1319,7 @@
                         </div>
                         <h3>40+ Social Media Automation Skills for Claude &amp; Codex</h3>
                         <p>Four dedicated MIT-licensed repositories covering YouTube (11), Instagram (13), TikTok (8), and Facebook Pages (8) marketing and automation.</p>
-                        <a href="https://github.com/Sohaib-Khattak/youtube-automation-skills" target="_blank" rel="noopener" class="blog-link">Explore Repo <i class="fas fa-arrow-right"></i></a>
+                        <button type="button" class="blog-link note-open-btn" data-note="skills">Read Deep Dive <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </article>
 
@@ -1170,7 +1335,7 @@
                         </div>
                         <h3>Combining n8n Workflows with MCP Server Toolkits</h3>
                         <p>Practical patterns for connecting autonomous AI agents to real APIs, databases, and messaging apps with clean human-in-the-loop approvals.</p>
-                        <a href="https://github.com/Sohaib-Khattak/khattak-automation-hub" target="_blank" rel="noopener" class="blog-link">Explore Repo <i class="fas fa-arrow-right"></i></a>
+                        <button type="button" class="blog-link note-open-btn" data-note="n8n-mcp">Read Deep Dive <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </article>
 
@@ -1186,7 +1351,7 @@
                         </div>
                         <h3>UniShield: Multi-Agent Image Forgery Detection</h3>
                         <p>Research and architecture behind an adaptive multi-agent computer vision framework for unified image manipulation detection and anomaly mapping.</p>
-                        <a href="https://github.com/Sohaib-Khattak/UniShield-MultiAgent-Forgery-Detection-FYP" target="_blank" rel="noopener" class="blog-link">Explore Repo <i class="fas fa-arrow-right"></i></a>
+                        <button type="button" class="blog-link note-open-btn" data-note="unishield">Read Deep Dive <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </article>
             </div>
@@ -1206,7 +1371,7 @@
                         <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Peshawar, KPK, Pakistan</span></div>
                         <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:+923259086590">+92 325 9086590</a></div>
                         <div class="contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/923259086590" target="_blank" rel="noopener">WhatsApp Chat</a></div>
-                        <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:sohaibktk.9058@gmail.com">sohaibktk.9058@gmail.com</a></div>
+                        <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:sohaibktk.9058@gmail.com">sohaibktk.9058@gmail.com</a><button type="button" id="copyEmailBtn" class="copy-email-btn" title="Copy email"><i class="fas fa-copy"></i> Copy</button></div>
                         <div class="contact-item"><i class="fab fa-github"></i><a href="https://github.com/Sohaib-Khattak" target="_blank" rel="noopener">github.com/Sohaib-Khattak</a></div>
                         <div class="contact-item"><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/sohaib-khattak-b50497304/" target="_blank" rel="noopener">linkedin.com/in/sohaib-khattak</a></div>
                     </div>
@@ -1251,6 +1416,19 @@
     <!-- Scroll to Top Button -->
     <button id="scrollToTop" class="scroll-to-top"><i class="fas fa-arrow-up"></i></button>
 
+    <!-- Engineering Note Modal -->
+    <div id="noteModal" class="note-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="note-modal-backdrop" id="noteModalBackdrop"></div>
+        <div class="note-modal-dialog">
+            <button type="button" class="note-modal-close" id="noteModalClose" aria-label="Close note"><i class="fas fa-times"></i></button>
+            <span id="noteModalTag" class="case-eyebrow"></span>
+            <h3 id="noteModalTitle"></h3>
+            <div id="noteModalBody" class="note-modal-body"></div>
+            <div class="note-modal-actions">
+                <a id="noteModalLink" href="https://github.com/Sohaib-Khattak" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> Open Repository</a>
+            </div>
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>
