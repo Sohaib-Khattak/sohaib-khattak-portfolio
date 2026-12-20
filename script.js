@@ -138,32 +138,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ========================================
-    // Video Play/Pause Icon Update
+    // Video Play/Pause Icon Update (only if showreel exists)
     // ========================================
-    video.addEventListener('play', () => {
-        playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
-    });
+    if (video) {
+        video.addEventListener('play', () => {
+            if (playPauseBtn) playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        });
 
-    video.addEventListener('pause', () => {
-        playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
-    });
+        video.addEventListener('pause', () => {
+            if (playPauseBtn) playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        });
 
-    // ========================================
-    // Auto-play Next Scene When Current Ends
-    // ========================================
-    video.addEventListener('ended', () => {
-        if (currentSceneIndex < sceneFiles.length - 1) {
-            currentSceneIndex++;
-            loadScene(currentSceneIndex);
-            video.play();
-        } else {
-            playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
-            playbackStatus.textContent = '✓ Showreel completed!';
-            setTimeout(() => {
-                playbackStatus.textContent = '';
-            }, 3000);
-        }
-    });
+        video.addEventListener('ended', () => {
+            if (currentSceneIndex < sceneFiles.length - 1) {
+                currentSceneIndex++;
+                loadScene(currentSceneIndex);
+                video.play();
+            } else {
+                if (playPauseBtn) playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                if (playbackStatus) playbackStatus.textContent = '✓ Showreel completed!';
+                setTimeout(() => {
+                    if (playbackStatus) playbackStatus.textContent = '';
+                }, 3000);
+            }
+        });
+    }
 
     // ========================================
     // Load Scene Function
