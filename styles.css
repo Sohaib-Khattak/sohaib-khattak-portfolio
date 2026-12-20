@@ -1764,3 +1764,107 @@ section {
         padding: 10px;
     }
 }
+
+/* Portfolio Filter Tabs & Enhanced Card Meta */
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    background: transparent;
+    color: var(--text-color);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gradient-primary);
+    color: #0B1120;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.project-card.hidden-card,
+.certificate-card.hidden-card {
+    display: none;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: auto;
+}
+
+.project-link.live-link {
+    color: var(--accent-color);
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #67E8F9;
+    border: 1px solid rgba(6, 182, 212, 0.45);
+}
+
+.cert-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.cert-category-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(6, 182, 212, 0.14);
+    color: var(--primary-color);
+}
+
+.cert-date-pill {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.timeline-meta-note {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 6px;
+}
+
+.projects-footer-cta {
+    text-align: center;
+    margin-top: 40px;
+}

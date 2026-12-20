@@ -442,3 +442,33 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('%c🔗 LinkedIn: https://www.linkedin.com/in/sohaib-khattak-b50497304/', 'font-size: 12px; color: #94a3b8;');
     
 });
+
+// ========================================
+// Project & Certificate Category Filters
+// ========================================
+function setupFilterGroup(btnSelector, cardSelector) {
+    const buttons = document.querySelectorAll(btnSelector);
+    const cards = document.querySelectorAll(cardSelector);
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter');
+            cards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                if (filter === 'all' || cat === filter) {
+                    card.classList.remove('hidden-card');
+                } else {
+                    card.classList.add('hidden-card');
+                }
+            });
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    setupFilterGroup('#projectFilters .filter-btn', '#projectsGrid .project-card');
+    setupFilterGroup('#certFilters .filter-btn', '#certificatesGrid .certificate-card');
+});
