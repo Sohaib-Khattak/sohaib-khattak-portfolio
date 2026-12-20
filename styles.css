@@ -1868,3 +1868,277 @@ section {
     text-align: center;
     margin-top: 40px;
 }
+
+/* ========================================
+   Cohesive Dark & Light Theme Polish Layer
+   ======================================== */
+:root {
+    --surface-1: #0B1120;
+    --surface-2: #0F172A;
+    --card-bg: #141E30;
+    --card-border: rgba(148, 163, 184, 0.16);
+    --heading-color: #F8FAFC;
+    --body-color: #CBD5E1;
+    --muted-color: #94A3B8;
+    --input-bg: #0B1120;
+}
+
+[data-theme="light"] {
+    --surface-1: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --card-bg: #FFFFFF;
+    --card-border: rgba(15, 23, 42, 0.12);
+    --heading-color: #0F172A;
+    --body-color: #334155;
+    --muted-color: #64748B;
+    --input-bg: #F8FAFC;
+}
+
+body {
+    background: var(--surface-1);
+    color: var(--body-color);
+}
+
+/* Unified alternating section surfaces */
+.about, .skills, .projects, .blog, .contact {
+    background: var(--surface-1) !important;
+}
+.experience, .certificates, .testimonials, .showreel {
+    background: var(--surface-2) !important;
+}
+
+/* Crisp headings everywhere */
+.section-title,
+.about-text h3,
+.about-text h4,
+.skill-category h3,
+.project-card h3,
+.certificate-info h3,
+.timeline-content h3,
+.testimonial-info h4,
+.blog-content h3,
+.contact-info h3 {
+    color: var(--heading-color) !important;
+}
+
+.section-subtitle,
+.about-text p,
+.project-card p,
+.certificate-info p,
+.timeline-content p,
+.testimonial-text,
+.blog-content p,
+.contact-info p {
+    color: var(--body-color) !important;
+}
+
+/* Hero portrait subtle cyan halo to integrate cleanly on dark background */
+.profile-img {
+    border: 4px solid rgba(6, 182, 212, 0.75) !important;
+    box-shadow: 0 0 0 10px rgba(6, 182, 212, 0.12), 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+    background: #0F172A;
+}
+
+/* About detail cards high contrast */
+.detail-item {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 14px;
+    padding: 16px !important;
+}
+.detail-item p {
+    color: var(--body-color) !important;
+}
+
+/* Skills: balanced 2x2 grid (no orphan card!) */
+.skills-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 28px;
+}
+.skill-category {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+}
+.skill-category h3 {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.skill-bar-header span {
+    color: var(--body-color) !important;
+}
+
+/* Timeline pills high contrast */
+.timeline-content {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+}
+.timeline-date {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(6, 182, 212, 0.14) !important;
+    color: #22D3EE !important;
+    font-weight: 600 !important;
+    margin-bottom: 12px;
+}
+[data-theme="light"] .timeline-date {
+    color: #0E7490 !important;
+}
+.timeline-skills span {
+    background: rgba(148, 163, 184, 0.12) !important;
+    color: var(--body-color) !important;
+    border: 1px solid var(--card-border);
+}
+
+/* Filter Tabs high contrast in BOTH dark & light mode */
+.filter-btn {
+    color: var(--body-color) !important;
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
+    background: var(--card-bg) !important;
+}
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gradient-primary) !important;
+    color: #0B1120 !important;
+    border-color: transparent !important;
+}
+
+/* Project cards: cohesive dark surface, always visible, crisp equal height */
+.projects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)) !important;
+    align-items: stretch;
+}
+.project-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    opacity: 1 !important;
+    transform: none;
+    animation: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100%;
+}
+.project-card:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(6, 182, 212, 0.45) !important;
+}
+.project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.project-tags span {
+    background: rgba(6, 182, 212, 0.12) !important;
+    color: var(--body-color) !important;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+/* Certificates: equal-height cards with bottom-pinned Verify button */
+.certificates-grid {
+    align-items: stretch;
+}
+.certificate-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    border-left: 4px solid var(--primary-color) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100%;
+    animation: none !important;
+}
+.certificate-info {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex: 1;
+}
+.certificate-org {
+    color: var(--muted-color) !important;
+}
+.btn-certificate {
+    margin-top: auto !important;
+    align-self: flex-start;
+    color: #0B1120 !important;
+}
+
+/* Testimonials: clean card surface + fix overlapping quote mark */
+.testimonial-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    position: relative;
+}
+.testimonial-card::before {
+    top: 12px !important;
+    right: 22px !important;
+    left: auto !important;
+    opacity: 0.15 !important;
+}
+.testimonial-info p {
+    color: var(--muted-color) !important;
+}
+
+/* Blog/Highlights cards */
+.blog-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+}
+.blog-meta span {
+    color: var(--muted-color) !important;
+}
+
+/* Showreel control bar cohesive dark slate */
+.video-controls {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+}
+.playback-status {
+    color: var(--muted-color) !important;
+}
+
+/* Contact section crisp contrast & matching dark form inputs */
+.contact-item,
+.contact-item span,
+.contact-item a {
+    color: var(--body-color) !important;
+}
+.contact-item a:hover {
+    color: var(--primary-color) !important;
+}
+.contact-form {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+}
+.contact-form input,
+.contact-form textarea {
+    background: var(--input-bg) !important;
+    color: var(--heading-color) !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--muted-color) !important;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color) !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+}
+
+/* Responsive polish */
+@media (max-width: 768px) {
+    .skills-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .scroll-to-top {
+        width: 40px !important;
+        height: 40px !important;
+        right: 16px !important;
+        bottom: 16px !important;
+        font-size: 14px !important;
+        opacity: 0.9;
+    }
+}

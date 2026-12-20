@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, observerOptions);
 
     // Observe elements for animation
-    document.querySelectorAll('.skill-category, .timeline-item, .project-card').forEach(el => {
+    document.querySelectorAll('.skill-category, .timeline-item').forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
         el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
@@ -323,6 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const sectionId = section.getAttribute('id');
             const navLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
 
+            if (!navLink) return;
             if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
                 navLink.classList.add('active-link');
             } else {
@@ -350,24 +351,24 @@ document.addEventListener('DOMContentLoaded', () => {
     let statsAnimated = false;
 
     function animateStats() {
-        statNumbers.forEach(stat => {
-            const target = parseInt(stat.getAttribute('data-target'));
-            const duration = 2000; // 2 seconds
-            const increment = target / (duration / 16); // 60fps
-            let current = 0;
-
-            const updateCounter = () => {
-                current += increment;
-                if (current < target) {
-                    stat.textContent = Math.floor(current);
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    stat.textContent = target;
-                }
-            };
-
-            updateCounter();
-        });
+        const duration = 700;
+        const startTime = performance.now();
+        function tick(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'), 10) || 0;
+                stat.textContent = Math.round(target * eased);
+            });
+            if (progress < 1) {
+                requestAnimationFrame(tick);
+            } else {
+                statNumbers.forEach(stat => {
+                    stat.textContent = stat.getAttribute('data-target');
+                });
+            }
+        }
+        requestAnimationFrame(tick);
     }
 
     // Trigger animation when stats section is visible
@@ -383,6 +384,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.5 });
 
         statsObserver.observe(statsSection);
+        const rect = statsSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom >= 0 && !statsAnimated) {
+            animateStats();
+            statsAnimated = true;
+        }
     }
 
     // ========================================
@@ -459,7 +465,7 @@ function setupFilterGroup(btnSelector, cardSelector) {
             cards.forEach(card => {
                 const cat = card.getAttribute('data-category');
                 if (filter === 'all' || cat === filter) {
-                    card.classList.remove('hidden-card');
+                    card.classList.remove('hidden-card'); card.style.opacity = '1'; card.style.transform = 'none';
                 } else {
                     card.classList.add('hidden-card');
                 }
